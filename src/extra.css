@@ -29,3 +29,10 @@ body .bar button.active { color: #B7FF00; }
 .dots { display: flex; gap: 8px; }
 .dots i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); }
 .dots i.on { background: #B7FF00; }
+.legs { display: flex; height: 100%; overflow: hidden; border-radius: 99px; }
+.legs span { transition: width 0.6s; }
+.leg-dot { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; }
+.stamps { display: flex; gap: 10px; margin: 12px 0; }
+.stamp { flex: 1; padding: 10px; text-align: center; border-radius: 14px; border: 1px dashed rgba(255,255,255,.18); }
+.stamp span { display: block; font-size: 28px; }
+.stamp.got { border: 1px solid #B7FF00; }

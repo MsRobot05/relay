@@ -14,6 +14,13 @@ const TIME = { "5 min": 1, "10 min": 1.5, "20 min": 2 };
 // Each goal changes the size of the daily target
 const GOAL_FACTOR = { "Build a habit": 0.8, "Get stronger": 1.25, "Have fun with friends": 1 };
 const WEEK_GOAL = 300;
+// Each squad member's part of the route gets its own colour
+const LEG_COLORS = ["#B7FF00", "#F4F7F2", "#A4AEA5", "#5F8500"];
+const STAMPS = {
+  Park: ["🌳", "First stretch done, together."],
+  Bridge: ["🌉", "Over the bridge. Nobody crossed alone."],
+  Summit: ["⛰️", "You reached the top as a squad."],
+};
 const STOPS = [{ at: 0, name: "Start" }, { at: 100, name: "Park" }, { at: 200, name: "Bridge" }, { at: 300, name: "Summit" }];
 const DEMO = [{ id: "d1", name: "Mia (demo)", reps: 45 }, { id: "d2", name: "Kabir (demo)", reps: 30 }];
 
@@ -269,6 +276,7 @@ function Squad({ user, reps, added }) {
   const total = members.reduce((sum, m) => sum + m.reps, 0);
   const percent = Math.min(100, (total / WEEK_GOAL) * 100);
   const next = STOPS.find((s) => s.at > total);
+  const latest = STOPS.filter((s) => s.at > 0 && total >= s.at).pop();
 
   async function invite() {
     const text = "Join my Relay squad. Every rep moves us forward.";
@@ -299,7 +307,11 @@ function Squad({ user, reps, added }) {
         <div className="big">{total}</div>
         <p className="muted">{next ? `${next.at - total} reps to ${next.name}` : "You reached the Summit!"}</p>
         <div className="track">
-          <div className="fill" style={{ width: `${percent}%` }} />
+          <div className="legs">
+            {members.map((m, i) => (
+              <span key={m.id} style={{ width: `${(m.reps / Math.max(total, WEEK_GOAL)) * 100}%`, background: LEG_COLORS[i % 4] }} />
+            ))}
+          </div>
           <div className="baton" style={{ left: `${percent}%` }} />
         </div>
         <div className="row stops">
@@ -307,11 +319,23 @@ function Squad({ user, reps, added }) {
         </div>
       </div>
       {added > 0 && <button className="second" onClick={shareWin}>Share my win</button>}
+      <div className="card">
+        <p>Squad stamps</p>
+        <div className="stamps">
+          {STOPS.slice(1).map((s) => (
+            <div key={s.name} className={total >= s.at ? "stamp got" : "stamp"}>
+              <span>{total >= s.at ? STAMPS[s.name][0] : "🔒"}</span>
+              <small>{s.name}</small>
+            </div>
+          ))}
+        </div>
+        <p className="muted">{latest ? STAMPS[latest.name][1] : "Reach the Park to unlock your first stamp."}</p>
+      </div>
       {mine?.cheers > 0 && <p>👏 Your squad sent you {mine.cheers} cheers this week.</p>}
       <p className="muted">Every rep counts for the team, so cover for whoever's busy.</p>
-      {members.map((m) => (
+      {members.map((m, i) => (
         <div className="card row" key={m.id}>
-          <span>{m.name} · <strong>{m.reps}</strong></span>
+          <span><i className="leg-dot" style={{ background: LEG_COLORS[i % 4] }} />{m.name} · <strong>{m.reps}</strong></span>
           {m.id !== myId && (
             <button className="pill on tight" disabled={cheered[m.id]} onClick={() => sendCheer(m)}>
               {cheered[m.id] ? "Cheered ✓" : "Cheer"}

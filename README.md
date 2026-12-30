@@ -42,6 +42,7 @@ flowchart LR
 |---|---|
 | **AI squat counting** | Pose detection runs on your phone, so video is not uploaded |
 | **One shared route** | Everyone's reps add up: Start, Park, Bridge, Summit |
+| **Relay Legs** | The route is built from each friend's reps and unlocks squad stamps |
 | **No guilt** | A lighter target after a break, and a kind "Not today" |
 | **Adapts to you** | Level, time, goal and Easy / Good / Hard feedback set the target |
 | **Keeps it fun** | Voice coach, music, rep sounds and cheers |
