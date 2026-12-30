@@ -1,5 +1,5 @@
 let ctx;
-const song = new Audio("/music.mp3");
+const song = new Audio("/music.wav");
 song.loop = true;
 song.volume = 0.5;
 

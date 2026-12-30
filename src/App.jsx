@@ -11,6 +11,8 @@ const QUESTIONS = [
 ];
 const BASE = { "Not at all": 8, "A little": 12, "Fairly active": 18 };
 const TIME = { "5 min": 1, "10 min": 1.5, "20 min": 2 };
+// Each goal changes the size of the daily target
+const GOAL_FACTOR = { "Build a habit": 0.8, "Get stronger": 1.25, "Have fun with friends": 1 };
 const WEEK_GOAL = 300;
 const STOPS = [{ at: 0, name: "Start" }, { at: 100, name: "Park" }, { at: 200, name: "Bridge" }, { at: 300, name: "Summit" }];
 const DEMO = [{ id: "d1", name: "Mia (demo)", reps: 45 }, { id: "d2", name: "Kabir (demo)", reps: 30 }];
@@ -65,6 +67,14 @@ function Onboarding({ onDone }) {
 
 function Today({ user, done, target, comeback, onStart }) {
   const [resting, setResting] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  async function invite() {
+    try {
+      if (navigator.share) await navigator.share({ text: "Join my Relay squad.", url: inviteLink });
+      else { await navigator.clipboard.writeText(inviteLink); setCopied(true); }
+    } catch { /* share cancelled */ }
+  }
   return (
     <>
       <p className="muted">Hi {user.name} · {user.goal}</p>
@@ -72,6 +82,10 @@ function Today({ user, done, target, comeback, onStart }) {
       <div className="card">
         <div className="big">{target}</div>
         <p className="muted">{comeback ? "reps. A lighter comeback leg." : "reps is enough"}</p>
+      </div>
+      <div className="card row">
+        <span>Friends</span>
+        <button className="pill on tight" onClick={invite}>{copied ? "Link copied" : "Invite"}</button>
       </div>
       {done && <p>You've already moved the baton today.</p>}
       {resting && <p>That's okay. Your progress stays, and your squad can carry this leg.</p>}
@@ -327,7 +341,7 @@ export default function App() {
   const reps = log.week === thisWeek() ? log.total : 0;
   const daysAway = log.last ? (new Date(today()) - new Date(log.last)) / 86400000 : 0;
   const comeback = daysAway > 1;
-  const full = Math.round(BASE[user.level] * TIME[user.time]);
+  const full = Math.round(BASE[user.level] * TIME[user.time] * (GOAL_FACTOR[user.goal] ?? 1));
   const planned = Math.max(3, full + (user.extra ?? 0));
   const target = comeback ? Math.ceil(planned / 2) : planned;
 
