@@ -1,0 +1,31 @@
+.camera { text-align: center; flex-shrink: 0; }
+.camera video { width: 100%; border-radius: 18px; transform: scaleX(-1); background: #0E1410; }
+.camera p { margin-top: 8px; color: #B7FF00; font-weight: 800; }
+.counter { flex-shrink: 0; }
+.camera ~ .counter { min-height: 120px; }
+.row { align-items: center; }
+.tight { margin: 0; }
+.stops { margin-top: 12px; }
+.reached { color: #B7FF00; }
+.glow { animation: glow 1.2s ease-out 2; }
+@keyframes glow { 50% { box-shadow: 0 0 28px rgba(183,255,0,0.45); } }
+.steps { padding-left: 36px; flex-shrink: 0; }
+
+/* Guide theme */
+body { background: #050706; color: #F4F7F2; font-family: Manrope, system-ui, sans-serif; }
+body button, body input { font-family: inherit; }
+body .phone { max-width: 390px; margin: 0 auto; background: radial-gradient(120% 45% at 50% 0, #101A10, #050706); }
+body .muted { color: #A4AEA5; }
+body h1, body .big, body strong { font-weight: 800; }
+body .card { background: linear-gradient(160deg, #151F16, #0E1410); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; }
+body .main { width: 100%; background: #B7FF00; color: #101800; border: 0; border-radius: 14px; font-weight: 800; }
+body .main:disabled { opacity: .4; }
+body .second { width: 100%; background: rgba(255,255,255,.03); color: #F4F7F2; border: 1px solid rgba(255,255,255,.18); border-radius: 14px; }
+body .pill { background: transparent; color: #F4F7F2; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; }
+body .pill.on { background: #B7FF00; color: #101800; border-color: #B7FF00; }
+body .bar { background: rgba(20,30,22,.75); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.09); border-radius: 999px; }
+body .bar button { background: transparent; border: 0; color: #A4AEA5; }
+body .bar button.active { color: #B7FF00; }
+.dots { display: flex; gap: 8px; }
+.dots i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); }
+.dots i.on { background: #B7FF00; }

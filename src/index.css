@@ -1,0 +1,42 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap");
+
+* { box-sizing: border-box; margin: 0; }
+body { background: #050706; color: #F4F7F2; font-family: Manrope, sans-serif; }
+
+.phone {
+  max-width: 420px; height: 100dvh; margin: 0 auto; padding: 24px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 16px;
+  background: linear-gradient(#101A10, #050706 35%);
+}
+@media (min-width: 500px) {
+  .phone { height: 92vh; margin-top: 4vh; border-radius: 36px; border: 1px solid rgba(255,255,255,0.15); }
+}
+h1 { font-weight: 800; font-size: 28px; }
+.muted { color: #A4AEA5; }
+.big { display: block; font-size: 56px; font-weight: 800; }
+.card, .counter {
+  padding: 18px; border-radius: 18px;
+  background: linear-gradient(#0E1410, #151F16);
+  border: 1px solid rgba(255,255,255,0.09);
+}
+.row { display: flex; justify-content: space-between; }
+input, button { font: inherit; color: #F4F7F2; cursor: pointer; }
+input { padding: 14px; border-radius: 14px; background: #0E1410; border: 1px solid rgba(255,255,255,0.09); cursor: text; }
+.pill { margin: 10px 8px 0 0; padding: 8px 14px; border-radius: 99px; background: transparent; border: 1px solid rgba(255,255,255,0.2); }
+.pill.on { background: #B7FF00; color: #101800; }
+.main, .second { width: 100%; padding: 16px; border-radius: 14px; font-weight: 800; flex-shrink: 0; }
+.main { border: 0; background: #B7FF00; color: #101800; }
+.main:disabled { opacity: 0.35; }
+.second { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.2); }
+.counter { min-height: 260px; }
+.counter span { display: block; }
+.track { position: relative; height: 10px; margin-top: 18px; border-radius: 99px; background: rgba(255,255,255,0.09); }
+.fill { height: 100%; border-radius: 99px; background: #B7FF00; transition: width 0.6s; }
+.baton { position: absolute; top: -5px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #B7FF00; transition: left 0.6s; }
+.bar {
+  position: sticky; bottom: 0; margin-top: auto; display: flex; gap: 8px; padding: 8px; flex-shrink: 0;
+  border-radius: 99px; background: rgba(21,31,22,0.75); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.09);
+}
+.bar button { flex: 1; padding: 10px; background: none; border: 0; color: #A4AEA5; }
+.bar button.active { color: #B7FF00; font-weight: 800; }         
